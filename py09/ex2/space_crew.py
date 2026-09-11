@@ -30,11 +30,11 @@ class SpaceMission(BaseModel):
     launch_date: datetime
     duration_days: int = Field(..., ge=1, le=3650)
     crew: List[CrewMember] = Field(..., min_length=1, max_length=12)
-    mission_status: str = Field("planned")
+    mission_status: str = "planned"
     budget_millions: float = Field(..., ge=1.0, le=10000.0)
 
     @model_validator(mode="after")
-    def check_safety_rules(self):
+    def check_safety_rules(self) -> "SpaceMission":
         if not self.mission_id.startswith("M"):
             raise ValueError('Mission ID must start with "M"')
 
@@ -63,7 +63,7 @@ class SpaceMission(BaseModel):
         return self
 
 
-def print_mission(mission: SpaceMission):
+def print_mission(mission: SpaceMission) -> None:
     print("Valid mission created:")
     print(f"Mission: {mission.mission_name}")
     print(f"ID: {mission.mission_id}")
@@ -80,14 +80,14 @@ def print_mission(mission: SpaceMission):
         print(crew_line)
 
 
-def print_validation_errors(e: ValidationError, label: str):
+def print_validation_errors(e: ValidationError, label: str) -> None:
     print("Expected validation error:")
     for error in e.errors():
         print(error["msg"].removeprefix("Value error, "))
     print()
 
 
-def main():
+def main() -> None:
     print("Space Mission Crew Validation")
     print("=" * 41)
 

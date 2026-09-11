@@ -24,7 +24,7 @@ class AlienContact(BaseModel):
     is_verified: bool = False
 
     @model_validator(mode="after")
-    def check_business_rules(self):
+    def check_business_rules(self) -> "AlienContact":
         if not self.contact_id.startswith("AC"):
             raise ValueError('Contact ID must start with "AC"')
 
@@ -47,7 +47,7 @@ class AlienContact(BaseModel):
         return self
 
 
-def print_contact(contact: AlienContact):
+def print_contact(contact: AlienContact) -> None:
     print("Valid contact report:")
     print(f"ID: {contact.contact_id}")
     print(f"Type: {contact.contact_type.value}")
@@ -59,14 +59,14 @@ def print_contact(contact: AlienContact):
         print(f"Message: '{contact.message_received}'")
 
 
-def print_validation_errors(e: ValidationError, label: str):
+def print_validation_errors(e: ValidationError, label: str) -> None:
     print("Expected validation error:")
     for error in e.errors():
         print(error["msg"].removeprefix("Value error, "))
     print()
 
 
-def main():
+def main() -> None:
     print("Alien Contact Log Validation")
     print("=" * 38)
 
