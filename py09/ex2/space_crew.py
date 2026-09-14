@@ -80,7 +80,7 @@ def print_mission(mission: SpaceMission) -> None:
         print(crew_line)
 
 
-def print_validation_errors(e: ValidationError, label: str) -> None:
+def print_validation_errors(e: ValidationError) -> None:
     print("Expected validation error:")
     for error in e.errors():
         print(error["msg"].removeprefix("Value error, "))
@@ -160,7 +160,7 @@ def main() -> None:
             ],
         )
     except ValidationError as e:
-        print_validation_errors(e, "no commander or captain")
+        print_validation_errors(e)
 
     # 3. Invalid: long mission without enough experienced crew
     try:
@@ -199,7 +199,7 @@ def main() -> None:
             ],
         )
     except ValidationError as e:
-        print_validation_errors(e, "long mission, inexperienced crew")
+        print_validation_errors(e)
 
     # 4. Invalid: inactive crew member
     try:
@@ -231,7 +231,7 @@ def main() -> None:
             ],
         )
     except ValidationError as e:
-        print_validation_errors(e, "inactive crew member")
+        print_validation_errors(e)
 
     # 5. Invalid: mission_id doesn't start with "M"
     try:
@@ -254,7 +254,7 @@ def main() -> None:
             ],
         )
     except ValidationError as e:
-        print_validation_errors(e, "bad mission_id prefix")
+        print_validation_errors(e)
 
 
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ def print_contact(contact: AlienContact) -> None:
         print(f"Message: '{contact.message_received}'")
 
 
-def print_validation_errors(e: ValidationError, label: str) -> None:
+def print_validation_errors(e: ValidationError) -> None:
     print("Expected validation error:")
     for error in e.errors():
         print(error["msg"].removeprefix("Value error, "))
@@ -99,7 +99,7 @@ def main() -> None:
             witness_count=1,
         )
     except ValidationError as e:
-        print_validation_errors(e, "telepathic, too few witnesses")
+        print_validation_errors(e)
 
     # 3. Invalid: Physical contact not verified
     try:
@@ -114,7 +114,7 @@ def main() -> None:
             is_verified=False,
         )
     except ValidationError as e:
-        print_validation_errors(e, "physical, unverified")
+        print_validation_errors(e)
 
     # 4. Invalid: Strong signal with no message received
     try:
@@ -128,7 +128,7 @@ def main() -> None:
             witness_count=4,
         )
     except ValidationError as e:
-        print_validation_errors(e, "strong signal, no message")
+        print_validation_errors(e)
 
     # 5. Invalid: Contact ID does not start with "AC"
     try:
@@ -142,7 +142,7 @@ def main() -> None:
             witness_count=2,
         )
     except ValidationError as e:
-        print_validation_errors(e, "bad contact_id prefix")
+        print_validation_errors(e)
 
 
 if __name__ == "__main__":
